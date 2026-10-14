@@ -437,6 +437,8 @@ class Test:
     colors_menu = """
     1) Foreground Colors
     2) Background Colors
+    
+    0) Back
     """
     
     fg_colors_menu = """
@@ -536,9 +538,21 @@ class Test:
     """
 
     @staticmethod
-    def print_banner():
+    def print_banner(typewriter: bool = True):
         """Print the banner for the test interface."""
-        Term.typewriter(Test.banner, delay=0.001, end="\n\n")
+        if typewriter:
+            Term.typewriter(Test.banner, delay=0.001, end="\n\n")
+        else:
+            print(Test.banner + "\n\n")
+
+    @staticmethod
+    def invalid_option():
+        """Print an invalid option message."""
+        Term.set_color("red")
+        Term.typewriter("Invalid option. Please try again.")
+        sleep(1)
+        Term.set_color("reset")
+
 
 def main():
     """Main function to run the interactive test interface."""
