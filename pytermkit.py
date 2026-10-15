@@ -431,7 +431,7 @@ class Test:
     3) Test Terminal Methods
     4) Test Cursor Methods
 
-    0) Exit
+    0) Quit
     """
     
     colors_menu = """
@@ -439,6 +439,7 @@ class Test:
     2) Background Colors
     
     0) Back
+    Q) Quit
     """
     
     fg_colors_menu = """
@@ -459,10 +460,10 @@ class Test:
     15) light_gray
 
     0) Back
+    Q) Quit
     """
 
     bg_colors_menu = """
-    #list like fg_colors_menu but for background colors
     1) reset
     2) red
     3) green
@@ -473,6 +474,7 @@ class Test:
     8) gray
 
     0) Back
+    Q) Quit
     """
 
     class_methods_menu = """
@@ -490,9 +492,6 @@ class Test:
         3.8) clear
         3.9) typewriter
         3.10) add_lines
-
-    0) Back
-
     4) Cursor:
         Methods:
         4.1) up
@@ -506,6 +505,7 @@ class Test:
         4.10) show
 
     0) Back
+    Q) Quit
     """
     
     test_term_methods_menu = """
@@ -521,6 +521,7 @@ class Test:
     10) add_lines
 
     0) Back
+    Q) Quit
     """
     
     test_cursor_methods_menu = """
@@ -535,6 +536,7 @@ class Test:
     10) show
 
     0) Back
+    Q) Quit
     """
 
     @staticmethod
@@ -548,10 +550,20 @@ class Test:
     @staticmethod
     def invalid_option():
         """Print an invalid option message."""
+        Term.clear()
         Term.set_color("red")
-        Term.typewriter("Invalid option. Please try again.")
+        Term.typewriter("Invalid option. Please try again.", delay=0.03)
         sleep(1)
         Term.set_color("reset")
+        Term.clear()
+    
+    @staticmethod
+    def bye():
+        """Print a goodbye message."""
+        Term.clear()
+        Term.typewriter("Bye! Thanks for using pytermkit.", delay=0.03)
+        sleep(1)
+        Term.clear()
 
 
 def main():
@@ -561,8 +573,158 @@ def main():
         Test.print_banner()
         sleep(0.7)
         print(Test.main_menu)
+        Term.add_lines(2)
         choice = input("Select an option: ")
-        break
+        match choice.strip():
+            case "1":
+                # Call the function to test colors
+                Term.clear()
+                while True:
+                    Test.print_banner(typewriter=False)
+                    print(Test.colors_menu)
+                    Term.add_lines(2)
+                    color_choice = input("Select an option: ")
+                    match color_choice.lower().strip():
+                        case "1":
+                            # Test foreground colors
+                            Term.clear()
+                            while True:
+                                Test.print_banner(typewriter=False)
+                                print(Test.fg_colors_menu)
+                                Term.add_lines(2)
+                                fg_choice = input("Select an option: ")
+                                match fg_choice.strip():
+                                    case "1":
+                                        Term.set_color("reset")
+                                    case "2":
+                                        Term.set_color("red")
+                                    case "3":
+                                        Term.set_color("green")
+                                    case "4":
+                                        Term.set_color("yellow")
+                                    case "5":
+                                        Term.set_color("blue")
+                                    case "6":
+                                        Term.set_color("purple")
+                                    case "7":
+                                        Term.set_color("cyan")
+                                    case "8":
+                                        Term.set_color("gray")
+                                    case "9":
+                                        Term.set_color("light_red")
+                                    case "10":
+                                        Term.set_color("light_green")
+                                    case "11":
+                                        Term.set_color("light_yellow")
+                                    case "12":
+                                        Term.set_color("light_blue")
+                                    case "13":
+                                        Term.set_color("light_purple")
+                                    case "14":
+                                        Term.set_color("light_cyan")
+                                    case "15":
+                                        Term.set_color("light_gray")
+                                    case "0":
+                                        Term.set_color("reset")
+                                        Term.clear()
+                                        break
+                                    case "q":
+                                        Term.set_color("reset")
+                                        Test.bye()
+                                        return
+                                    case _:
+                                        Test.invalid_option()
+                                        continue
+                                
+                                Term.clear()
+                                print("Type something to see the color effect ('back' to return, 'q' to quit):")
+                                while True:
+                                    input_text = input("=> ")
+                                    if input_text.lower().strip() == "q":
+                                        Term.set_color("reset")
+                                        Term.clear()
+                                        return
+                                    elif input_text.lower().strip() == "back":
+                                        Term.set_color("reset")
+                                        Term.clear()
+                                        break
+
+                        case "2":
+                            # Test background colors
+                            Term.clear()
+                            while True:
+                                Test.print_banner(typewriter=False)
+                                print(Test.bg_colors_menu)
+                                Term.add_lines(2)
+                                bg_choice = input("Select an option: ")
+                                match bg_choice.lower().strip():
+                                    case "1":
+                                        Term.set_color(bg="reset")
+                                    case "2":
+                                        Term.set_color(bg="red")
+                                    case "3":
+                                        Term.set_color(bg="green")
+                                    case "4":
+                                        Term.set_color(bg="yellow")
+                                    case "5":
+                                        Term.set_color(bg="blue")
+                                    case "6":
+                                        Term.set_color(bg="purple")
+                                    case "7":
+                                        Term.set_color(bg="cyan")
+                                    case "8":
+                                        Term.set_color(bg="gray")
+                                    case "0":
+                                        Term.set_color(bg="reset")
+                                        break
+                                    case "q":
+                                        Term.set_color(bg="reset")
+                                        Test.bye()
+                                        return
+                                    case _:
+                                        Test.invalid_option()
+                                        continue
+                                Term.clear()
+                                print("Type something to see the color effect ('back' to return, 'q' to quit):")
+                                while True:
+                                    input_text = input("=> ")
+                                    if input_text.lower().strip() == "q":
+                                        Term.set_color("reset")
+                                        Term.clear()
+                                        return
+                                    elif input_text.lower().strip() == "back":
+                                        Term.set_color("reset")
+                                        Term.clear()
+                                        break
+                                    
+                            
+                        case "0":
+                            Term.clear()
+                            break
+                        case "q":
+                            Test.bye()
+                            return
+                        case _:
+                            Test.invalid_option()
+                            continue
+                    
+            case "2":
+                # Call the function to test fonts
+                pass
+            case "3":
+                # Call the function to show class/method information
+                pass
+            case "4":
+                # Call the function to test terminal methods
+                pass
+            case "5":
+                # Call the function to test cursor methods
+                pass
+            case "0":
+                Test.bye()
+                break
+            case _:
+                Test.invalid_option()
     
     
     Term.set_color("reset")
