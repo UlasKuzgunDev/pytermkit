@@ -414,15 +414,17 @@ class Test:
     Used to demonstrate and verify the functionality of pytermkit.
     """
 
+    pytermkit = f"{Colors.get_color_rgb((0, 140, 255))["fg"]}pyterm{Colors.get_color_rgb((10, 230, 110))["fg"]}kit"
+
     banner = f"""
-    {Colors.fg["red"]}______  __      __    ______________ ________ ______                        __  ____________
-    |#####\\ \\#\\    /#/    |############| |#######||#####\\  |\\        /||#|  /#/|##||############|
-    {Colors.fg["yellow"]}|##  ##\\ \\#\\  /#/     |----|  |----| |##|-----|##  ##\\ |#\\      /#||#| /#/ |##||----|  |----|
-    |##  ##/  \\#\\/#/           |##|      |##|____ |##  ##/ |##\\    /##||#|/#/  |##|     |##|
-    {Colors.fg["green"]}|##__#/    |##|            |##|      |#######||##__#/  |###\\  /###||###|   |##|     |##|
-    |##|       |##|            |##|      |##|-----|##|\\#\\  |#|\\#\\/#/|#||#|\\#\\  |##|     |##|
-    {Colors.fg["blue"]}|##|       |##|            |##|      |##|____ |##| \\#\\ |#|      |#||#| \\#\\ |##|     |##|
-    |##|       |##|            |##|      |#######||##|  \\#\\|#|      |#||#|  \\#\\|##|     |##|{Colors.fg["reset"]}
+    {Colors.get_color_rgb((0, 140, 255))["fg"]}______  __      __    ______________ ________ ______                        {Colors.get_color_rgb((10, 230, 110))["fg"]}__  ____________
+    {Colors.get_color_rgb((0, 140, 255))["fg"]}|#####\\ \\#\\    /#/    |############| |#######||#####\\  |\\        /|{Colors.get_color_rgb((10, 230, 110))["fg"]}|#|  /#/|##||############|
+    {Colors.get_color_rgb((0, 140, 255))["fg"]}|##  ##\\ \\#\\  /#/     |----|  |----| |##|-----|##  ##\\ |#\\      /#|{Colors.get_color_rgb((10, 230, 110))["fg"]}|#| /#/ |##||----|  |----|
+    {Colors.get_color_rgb((0, 140, 255))["fg"]}|##  ##/  \\#\\/#/           |##|      |##|____ |##  ##/ |##\\    /##|{Colors.get_color_rgb((10, 230, 110))["fg"]}|#|/#/  |##|     |##|
+    {Colors.get_color_rgb((0, 140, 255))["fg"]}|##__#/    |##|            |##|      |#######||##__#/  |###\\  /###|{Colors.get_color_rgb((10, 230, 110))["fg"]}|###|   |##|     |##|
+    {Colors.get_color_rgb((0, 140, 255))["fg"]}|##|       |##|            |##|      |##|-----|##|\\#\\  |#|\\#\\/#/|#|{Colors.get_color_rgb((10, 230, 110))["fg"]}|#|\\#\\  |##|     |##|
+    {Colors.get_color_rgb((0, 140, 255))["fg"]}|##|       |##|            |##|      |##|____ |##| \\#\\ |#|      |#|{Colors.get_color_rgb((10, 230, 110))["fg"]}|#| \\#\\ |##|     |##|
+    {Colors.get_color_rgb((0, 140, 255))["fg"]}|##|       |##|            |##|      |#######||##|  \\#\\|#|      |#|{Colors.get_color_rgb((10, 230, 110))["fg"]}|#|  \\#\\|##|     |##|{Colors.fg["reset"]}
           """
 
     main_menu = """
@@ -586,8 +588,8 @@ class Test:
     def bye():
         """Print a goodbye message."""
         Term.clear()
-        Term.typewriter("Bye! Thanks for using pytermkit.", delay=0.03)
-        sleep(1)
+        Term.typewriter(f"Bye! Thanks for using {Test.pytermkit}.", delay=0.03)
+        sleep(2)
         Term.clear()
 
 
@@ -803,8 +805,97 @@ def main():
                             Term.clear()
                             break
             case "3":
-                # Call the function to show class/method information
-                pass
+                # Show class/method information
+                Term.clear()
+                while True:
+                    Test.print_banner(typewriter=False)
+                    print(Test.class_methods_menu)
+                    Term.add_lines(2)
+                    class_method_choice = input("Select a class: ").lower().strip()
+                    match class_method_choice:
+                        case "1":
+                            pass
+                        case "2":
+                            pass
+                        case "3":
+                            Term.clear()
+                            while True:
+                                Test.print_banner(typewriter=False)
+                                print(Test.test_term_methods_menu)
+                                Term.add_lines(2)
+                                term_method_choice = input("Select a method: ").lower().strip()
+                                match term_method_choice:
+                                    case "1":
+                                        pass
+                                    case "2":
+                                        pass
+                                    case "3":
+                                        pass
+                                    case "4":
+                                        pass
+                                    case "5":
+                                        pass
+                                    case "6":
+                                        pass
+                                    case "7":
+                                        pass
+                                    case "8":
+                                        pass
+                                    case "9":
+                                        pass
+                                    case "10":
+                                        pass
+                                    case "0":
+                                        Term.clear()
+                                        break
+                                    case "q":
+                                        Test.bye()
+                                        return
+                                    case _:
+                                        Test.invalid_option()
+                        case "4":
+                            Term.clear()
+                            while True:
+                                Test.print_banner(typewriter=False)
+                                print(Test.test_cursor_methods_menu)
+                                Term.add_lines(2)
+                                cursor_method_choice = input("Select a method: ").lower().strip()
+                                match cursor_method_choice:
+                                    case "1":
+                                        pass
+                                    case "2":
+                                        pass
+                                    case "3":
+                                        pass
+                                    case "4":
+                                        pass
+                                    case "5":
+                                        pass
+                                    case "6":
+                                        pass
+                                    case "7":
+                                        pass
+                                    case "8":
+                                        pass
+                                    case "10":
+                                        pass
+                                    case "0":
+                                        Term.clear()
+                                        break
+                                    case "q":
+                                        Test.bye()
+                                        return
+                                    case _:
+                                        Test.invalid_option()
+                        case "0":
+                            Term.clear()
+                            break
+                        case "q":
+                            Test.bye()
+                            return
+                        case _:
+                            Test.invalid_option()
+                
             case "4":
                 # Call the function to test terminal methods
                 pass
