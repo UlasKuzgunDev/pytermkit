@@ -21,7 +21,9 @@ Example:
 """
 
 #!######## TODO LIST #########
-# TODO: Complete the main function.
+# TODO: Remove the fg and bg setter functions in v2, since set_color can set both.
+# TODO: In v2, make set_color select a color from either RGB values or a string and validate it automatically.
+# TODO: Add terminal UI helper functions, such as typewriter-style output.
 
 
 import ast
@@ -572,10 +574,12 @@ class Test:
     @staticmethod
     def print_banner(typewriter: bool = True):
         """Print the banner for the test interface."""
+        Cursor.hide()
         if typewriter:
             Term.typewriter(Test.banner, delay=0.001, end="\n\n")
         else:
             print(Test.banner + "\n\n")
+        Cursor.show()
 
     @staticmethod
     def invalid_option():
