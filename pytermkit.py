@@ -478,6 +478,20 @@ class Test:
     0) Back
     Q) Quit
     """
+    
+    fonts_menu = """
+    1) bold
+    2) italic
+    3) underline
+    4) double_underline
+    5) blink
+    6) reverse
+    7) hidden
+    8) strike
+    
+    0) Back
+    Q) Quit
+    """
 
     class_methods_menu = """
     1) Colors
@@ -559,6 +573,7 @@ class Test:
         Term.set_color("reset")
         Term.clear()
     
+    @staticmethod
     def error(text):
         Term.clear()
         Term.set_color("red")
@@ -587,7 +602,7 @@ def main():
         choice = input("Select an option: ")
         match choice.strip():
             case "1":
-                # Call the function to test colors
+                # Test colors
                 Term.clear()
                 while True:
                     Test.print_banner(typewriter=False)
@@ -710,6 +725,8 @@ def main():
                         case "3":
                             while True:
                                 try:
+                                    Term.clear()
+                                    Test.print_banner()
                                     rgb = input("Enter RGB values as 'r g b r g b' (foreground first, then background). Enter 'q' to quit or 'b' to go back: ")
                                     if rgb.strip() == "q":
                                         Test.bye()
