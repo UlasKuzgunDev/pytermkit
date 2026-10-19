@@ -590,7 +590,7 @@ class Test:
         Term.clear()
         Term.typewriter(f"Bye! Thanks for using {Test.pytermkit}.", delay=0.03)
         sleep(1.5)
-        Term.set_color("clear")
+        Term.set_color("reset")
         Term.clear()
 
 
@@ -812,7 +812,7 @@ def main():
                     Test.print_banner(typewriter=False)
                     print(Test.class_methods_menu)
                     Term.add_lines(2)
-                    class_method_choice = input("Select a class: ").lower().strip()
+                    class_method_choice = input("Select a class (You must select a class before selecting a method; do not enter values like 3.2.): ").lower().strip()
                     match class_method_choice:
                         case "1":
                             pass
