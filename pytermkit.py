@@ -589,7 +589,8 @@ class Test:
         """Print a goodbye message."""
         Term.clear()
         Term.typewriter(f"Bye! Thanks for using {Test.pytermkit}.", delay=0.03)
-        sleep(2)
+        sleep(1.5)
+        Term.set_color("clear")
         Term.clear()
 
 
