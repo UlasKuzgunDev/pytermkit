@@ -662,10 +662,10 @@ def main():
                                         continue
                                 
                                 Term.clear()
-                                print("Type something to see the color effect ('back' to return, 'q' to quit)")
+                                print("Type something to see the color effect ('back' to return, 'quit' to quit)")
                                 while True:
                                     input_text = input("=> ")
-                                    if input_text.lower().strip() == "q":
+                                    if input_text.lower().strip() == "quit":
                                         Term.set_color("reset")
                                         Term.clear()
                                         return
@@ -710,10 +710,10 @@ def main():
                                         Test.invalid_option()
                                         continue
                                 Term.clear()
-                                print("Type something to see the color effect ('back' to return, 'q' to quit)")
+                                print("Type something to see the color effect ('back' to return, 'quit' to quit)")
                                 while True:
                                     input_text = input("=> ")
-                                    if input_text.lower().strip() == "q":
+                                    if input_text.lower().strip() == "quit":
                                         Term.set_color("reset")
                                         Term.clear()
                                         Test.bye()
@@ -727,11 +727,11 @@ def main():
                                 try:
                                     Term.clear()
                                     Test.print_banner()
-                                    rgb = input("Enter RGB values as 'r g b r g b' (foreground first, then background). Enter 'q' to quit or 'b' to go back: ")
-                                    if rgb.strip() == "q":
+                                    rgb = input("Enter RGB values as 'r g b r g b' (foreground first, then background). Enter 'quit' to quit or 'back' to go back: ")
+                                    if rgb.strip() == "quit":
                                         Test.bye()
                                         return
-                                    elif rgb.strip() == "b":
+                                    elif rgb.strip() == "back":
                                         Term.clear()
                                         break
                                     rgb = tuple(rgb.split())
@@ -757,8 +757,50 @@ def main():
                             continue
                     
             case "2":
-                # Call the function to test fonts
-                pass
+                # Test fonts
+                font_names = (
+                    "bold",
+                    "italic",
+                    "underline",
+                    "double_underline",
+                    "blink",
+                    "reverse",
+                    "hidden",
+                    "strike",
+                )
+                Term.clear()
+                while True:
+                    Test.print_banner(typewriter=False)
+                    print(Test.fonts_menu)
+                    Term.add_lines(2)
+                    font_choice = input("Select an option: ").lower().strip()
+                    if font_choice in (str(index) for index in range(1, len(font_names) + 1)):
+                        Term.set_font((font_names[int(font_choice) - 1], True))
+                    elif font_choice == "0":
+                        Term.set_font(("reset", True))
+                        Term.clear()
+                        break
+                    elif font_choice == "q":
+                        Term.set_font(("reset", True))
+                        Test.bye()
+                        return
+                    else:
+                        Test.invalid_option()
+                        continue
+
+                    Term.clear()
+                    print("Type something to see the font effect ('back' to return, 'q' to quit)")
+                    while True:
+                        input_text = input("=> ")
+                        if input_text.lower().strip() == "q":
+                            Term.set_font(("reset", True))
+                            Term.clear()
+                            Test.bye()
+                            return
+                        elif input_text.lower().strip() == "back":
+                            Term.set_font(("reset", True))
+                            Term.clear()
+                            break
             case "3":
                 # Call the function to show class/method information
                 pass
@@ -779,3 +821,6 @@ def main():
 
 if __name__ == "__main__":
     main()
+    
+
+#TODO: bg color test has a bug, fix it.
