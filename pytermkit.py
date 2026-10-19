@@ -431,9 +431,8 @@ class Test:
     main_menu = """
     1) Test Colors 
     2) Test Fonts
-    3) Class / Method Informations
-    4) Test Terminal Methods
-    5) Test Cursor Methods
+    3) Class / Method Documentation
+    4) Class / Method Test
 
     0) Quit
     """
@@ -609,13 +608,28 @@ class Test:
         Term.clear()
 
     @staticmethod
-    def run_method_test(method, qualified_name):
-        """Show a method's documentation and safely run literal arguments."""
-        Term.clear()
-        print(f"Documentation for {qualified_name}:")
-        print(method.__doc__ or "No documentation available.")
-        print("Enter arguments only; the closing parenthesis is optional.")
-        print("Type 'back' to return or 'quit' to exit.")
+    def run_method_test(method, qualified_name, document: bool, test: bool):
+        """Optionally show method documentation and test it with literal arguments."""
+        if not isinstance(document, bool) or not isinstance(test, bool):
+            print("Warning: document and test must be bool values.")
+            return False
+        if not document and not test:
+            print("Warning: document or test must be True; method was not run.")
+            return False
+
+        if document:
+            Term.clear()
+            print(f"Documentation for {qualified_name}:")
+            print(method.__doc__ or "No documentation available.")
+            if not test:
+                input("Press enter to continue")
+                return False
+            input("Press enter to continue to the test")
+
+        if test:
+            Term.clear()
+            print("Enter arguments only; the closing parenthesis is optional.")
+            print("Type 'back' to return or 'quit' to exit.")
 
         while True:
             try:
@@ -881,8 +895,8 @@ def main():
                             Term.set_font(("reset", True))
                             Term.clear()
                             break
-            case "3":
-                # Show class/method information
+            case "3" | "4":
+                document_mode = choice.strip() == "3"
                 Term.clear()
                 while True:
                     Test.print_banner(typewriter=False)
@@ -899,7 +913,7 @@ def main():
                                 colors_method_choice = input("Select a method: ").lower().strip()
                                 match colors_method_choice:
                                     case "1":
-                                        if Test.run_method_test(Colors.get_color_rgb, "Colors.get_color_rgb"):
+                                        if Test.run_method_test(Colors.get_color_rgb, "Colors.get_color_rgb", document=document_mode, test=not document_mode):
                                             Test.bye()
                                             return
                                     case "0":
@@ -936,39 +950,39 @@ def main():
                                 term_method_choice = input("Select a method: ").lower().strip()
                                 match term_method_choice:
                                     case "1":
-                                        if Test.run_method_test(Term.set_color, "Term.set_color"):
+                                        if Test.run_method_test(Term.set_color, "Term.set_color", document=document_mode, test=not document_mode):
                                             Test.bye()
                                             return
                                     case "2":
-                                        if Test.run_method_test(Term.set_fg_color, "Term.set_fg_color"):
+                                        if Test.run_method_test(Term.set_fg_color, "Term.set_fg_color", document=document_mode, test=not document_mode):
                                             Test.bye()
                                             return
                                     case "3":
-                                        if Test.run_method_test(Term.set_bg_color, "Term.set_bg_color"):
+                                        if Test.run_method_test(Term.set_bg_color, "Term.set_bg_color", document=document_mode, test=not document_mode):
                                             Test.bye()
                                             return
                                     case "4":
-                                        if Test.run_method_test(Term.set_color_rgb, "Term.set_color_rgb"):
+                                        if Test.run_method_test(Term.set_color_rgb, "Term.set_color_rgb", document=document_mode, test=not document_mode):
                                             Test.bye()
                                             return
                                     case "5":
-                                        if Test.run_method_test(Term.set_font, "Term.set_font"):
+                                        if Test.run_method_test(Term.set_font, "Term.set_font", document=document_mode, test=not document_mode):
                                             Test.bye()
                                             return
                                     case "6":
-                                        if Test.run_method_test(Term.clear, "Term.clear"):
+                                        if Test.run_method_test(Term.clear, "Term.clear", document=document_mode, test=not document_mode):
                                             Test.bye()
                                             return
                                     case "7":
-                                        if Test.run_method_test(Term.clear_line, "Term.clear_line"):
+                                        if Test.run_method_test(Term.clear_line, "Term.clear_line", document=document_mode, test=not document_mode):
                                             Test.bye()
                                             return
                                     case "8":
-                                        if Test.run_method_test(Term.typewriter, "Term.typewriter"):
+                                        if Test.run_method_test(Term.typewriter, "Term.typewriter", document=document_mode, test=not document_mode):
                                             Test.bye()
                                             return
                                     case "9":
-                                        if Test.run_method_test(Term.add_lines, "Term.add_lines"):
+                                        if Test.run_method_test(Term.add_lines, "Term.add_lines", document=document_mode, test=not document_mode):
                                             Test.bye()
                                             return
                                     case "0":
@@ -988,39 +1002,39 @@ def main():
                                 cursor_method_choice = input("Select a method: ").lower().strip()
                                 match cursor_method_choice:
                                     case "1":
-                                        if Test.run_method_test(Cursor.up, "Cursor.up"):
+                                        if Test.run_method_test(Cursor.up, "Cursor.up", document=document_mode, test=not document_mode):
                                             Test.bye()
                                             return
                                     case "2":
-                                        if Test.run_method_test(Cursor.down, "Cursor.down"):
+                                        if Test.run_method_test(Cursor.down, "Cursor.down", document=document_mode, test=not document_mode):
                                             Test.bye()
                                             return
                                     case "3":
-                                        if Test.run_method_test(Cursor.right, "Cursor.right"):
+                                        if Test.run_method_test(Cursor.right, "Cursor.right", document=document_mode, test=not document_mode):
                                             Test.bye()
                                             return
                                     case "4":
-                                        if Test.run_method_test(Cursor.left, "Cursor.left"):
+                                        if Test.run_method_test(Cursor.left, "Cursor.left", document=document_mode, test=not document_mode):
                                             Test.bye()
                                             return
                                     case "5":
-                                        if Test.run_method_test(Cursor.to_column, "Cursor.to_column"):
+                                        if Test.run_method_test(Cursor.to_column, "Cursor.to_column", document=document_mode, test=not document_mode):
                                             Test.bye()
                                             return
                                     case "6":
-                                        if Test.run_method_test(Cursor.save, "Cursor.save"):
+                                        if Test.run_method_test(Cursor.save, "Cursor.save", document=document_mode, test=not document_mode):
                                             Test.bye()
                                             return
                                     case "7":
-                                        if Test.run_method_test(Cursor.restore, "Cursor.restore"):
+                                        if Test.run_method_test(Cursor.restore, "Cursor.restore", document=document_mode, test=not document_mode):
                                             Test.bye()
                                             return
                                     case "8":
-                                        if Test.run_method_test(Cursor.hide, "Cursor.hide"):
+                                        if Test.run_method_test(Cursor.hide, "Cursor.hide", document=document_mode, test=not document_mode):
                                             Test.bye()
                                             return
                                     case "9":
-                                        if Test.run_method_test(Cursor.show, "Cursor.show"):
+                                        if Test.run_method_test(Cursor.show, "Cursor.show", document=document_mode, test=not document_mode):
                                             Test.bye()
                                             return
                                     case "0":
@@ -1040,12 +1054,6 @@ def main():
                         case _:
                             Test.invalid_option()
                 
-            case "4":
-                # Call the function to test terminal methods
-                pass
-            case "5":
-                # Call the function to test cursor methods
-                pass
             case "0":
                 Test.bye()
                 break
