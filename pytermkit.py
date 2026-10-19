@@ -25,6 +25,7 @@ Example:
 
 
 from time import sleep
+from getpass import getpass
 
 class Colors:
     """ANSI color codes for terminal output.
@@ -427,9 +428,9 @@ class Test:
     main_menu = """
     1) Test Colors 
     2) Test Fonts
-    2) Class / Method Informations
-    3) Test Terminal Methods
-    4) Test Cursor Methods
+    3) Class / Method Informations
+    4) Test Terminal Methods
+    5) Test Cursor Methods
 
     0) Quit
     """
@@ -437,6 +438,7 @@ class Test:
     colors_menu = """
     1) Foreground Colors
     2) Background Colors
+    3) RGB
     
     0) Back
     Q) Quit
@@ -557,6 +559,14 @@ class Test:
         Term.set_color("reset")
         Term.clear()
     
+    def error(text):
+        Term.clear()
+        Term.set_color("red")
+        Term.typewriter(text, delay=0.03)
+        sleep(1)
+        Term.set_color("reset")
+        Term.clear()
+    
     @staticmethod
     def bye():
         """Print a goodbye message."""
@@ -637,7 +647,7 @@ def main():
                                         continue
                                 
                                 Term.clear()
-                                print("Type something to see the color effect ('back' to return, 'q' to quit):")
+                                print("Type something to see the color effect ('back' to return, 'q' to quit)")
                                 while True:
                                     input_text = input("=> ")
                                     if input_text.lower().strip() == "q":
@@ -685,19 +695,40 @@ def main():
                                         Test.invalid_option()
                                         continue
                                 Term.clear()
-                                print("Type something to see the color effect ('back' to return, 'q' to quit):")
+                                print("Type something to see the color effect ('back' to return, 'q' to quit)")
                                 while True:
                                     input_text = input("=> ")
                                     if input_text.lower().strip() == "q":
                                         Term.set_color("reset")
                                         Term.clear()
+                                        Test.bye()
                                         return
                                     elif input_text.lower().strip() == "back":
                                         Term.set_color("reset")
                                         Term.clear()
                                         break
-                                    
-                            
+                        case "3":
+                            while True:
+                                try:
+                                    rgb = input("Enter RGB values as 'r g b r g b' (foreground first, then background). Enter 'q' to quit or 'b' to go back: ")
+                                    if rgb.strip() == "q":
+                                        Test.bye()
+                                        return
+                                    elif rgb.strip() == "b":
+                                        Term.clear()
+                                        break
+                                    rgb = tuple(rgb.split())
+                                    fg_rgb = tuple([int(i) for i in rgb][:3])
+                                    bg_rgb = tuple([int(i) for i in rgb][3:])
+                                    Term.set_color_rgb(fg_rgb, bg_rgb)
+                                    print("This is how your text will look in the selected colors.")
+                                    getpass("Press enter to continue")
+                                    Term.set_color("reset")
+                                    Term.clear()
+                                except:
+                                    Test.error("The format must be: r g b r g b")
+                                
+
                         case "0":
                             Term.clear()
                             break
