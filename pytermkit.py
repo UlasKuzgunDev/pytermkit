@@ -701,6 +701,7 @@ def main():
                                         Term.set_color(bg="gray")
                                     case "0":
                                         Term.set_color(bg="reset")
+                                        Term.clear()
                                         break
                                     case "q":
                                         Term.set_color(bg="reset")
@@ -821,6 +822,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-    
-
-#TODO: bg color test has a bug, fix it.
