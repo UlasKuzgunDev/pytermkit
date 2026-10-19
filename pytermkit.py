@@ -24,6 +24,7 @@ Example:
 # TODO: Complete the main function.
 
 
+import ast
 from time import sleep
 from getpass import getpass
 
@@ -507,9 +508,8 @@ class Test:
         3.5) set_font
         3.6) clear
         3.7) clear_line
-        3.8) clear
-        3.9) typewriter
-        3.10) add_lines
+        3.8) typewriter
+        3.9) add_lines
     4) Cursor:
         Methods:
         4.1) up
@@ -520,7 +520,21 @@ class Test:
         4.6) save
         4.7) restore
         4.8) hide
-        4.10) show
+        4.9) show
+
+    0) Back
+    Q) Quit
+    """
+
+    colors_methods_menu = """
+    1) get_color_rgb
+
+    0) Back
+    Q) Quit
+    """
+
+    fonts_methods_menu = """
+    Fonts has no public methods to test.
 
     0) Back
     Q) Quit
@@ -534,9 +548,8 @@ class Test:
     5) set_font
     6) clear
     7) clear_line
-    8) clear
-    9) typewriter
-    10) add_lines
+    8) typewriter
+    9) add_lines
 
     0) Back
     Q) Quit
@@ -551,7 +564,7 @@ class Test:
     6) save
     7) restore
     8) hide
-    10) show
+    9) show
 
     0) Back
     Q) Quit
@@ -588,10 +601,63 @@ class Test:
     def bye():
         """Print a goodbye message."""
         Term.clear()
+        Term.set_color("reset")
+        Term.set_font(("reset", True))
+        Cursor.show()
         Term.typewriter(f"Bye! Thanks for using {Test.pytermkit}.", delay=0.03)
         sleep(1.5)
-        Term.set_color("reset")
         Term.clear()
+
+    @staticmethod
+    def run_method_test(method, qualified_name):
+        """Show a method's documentation and safely run literal arguments."""
+        Term.clear()
+        print(f"Documentation for {qualified_name}:")
+        print(method.__doc__ or "No documentation available.")
+        print("Enter arguments only; the closing parenthesis is optional.")
+        print("Type 'back' to return or 'quit' to exit.")
+
+        while True:
+            try:
+                arguments = input(f"{qualified_name}(").strip()
+            except EOFError:
+                return True
+
+            command = arguments.lower()
+            if command == "back":
+                Term.set_color("reset")
+                Term.set_font(("reset", True))
+                Cursor.show()
+                return False
+            if command in ("q", "quit"):
+                return True
+
+            try:
+                try:
+                    call = ast.parse(f"{qualified_name}({arguments})", mode="eval").body
+                except SyntaxError:
+                    if not arguments.endswith(")"):
+                        raise
+                    call = ast.parse(f"{qualified_name}({arguments[:-1]})", mode="eval").body
+                if not isinstance(call, ast.Call):
+                    raise ValueError("Input must contain method arguments only.")
+                expected_function = ast.parse(qualified_name, mode="eval").body
+                if ast.dump(call.func) != ast.dump(expected_function):
+                    raise ValueError("Input must contain arguments for the selected method only.")
+
+                positional_args = [ast.literal_eval(argument) for argument in call.args]
+                keyword_args = {}
+                for keyword in call.keywords:
+                    if keyword.arg is None:
+                        raise ValueError("Keyword unpacking is not supported.")
+                    keyword_args[keyword.arg] = ast.literal_eval(keyword.value)
+
+                result = method(*positional_args, **keyword_args)
+                if result is not None:
+                    print(result)
+                print("Method call completed.")
+            except Exception as error:
+                print(f"Method call failed: {type(error).__name__}: {error}")
 
 
 def main():
@@ -617,11 +683,13 @@ def main():
                             # Test foreground colors
                             Term.clear()
                             while True:
+                                Term.set_color("reset")
+                                Term.clear()
                                 Test.print_banner(typewriter=False)
                                 print(Test.fg_colors_menu)
                                 Term.add_lines(2)
-                                fg_choice = input("Select an option: ")
-                                match fg_choice.strip():
+                                fg_choice = input("Select an option: ").strip().lower()
+                                match fg_choice:
                                     case "1":
                                         Term.set_color("reset")
                                     case "2":
@@ -671,6 +739,7 @@ def main():
                                     if input_text.lower().strip() == "quit":
                                         Term.set_color("reset")
                                         Term.clear()
+                                        Test.bye()
                                         return
                                     elif input_text.lower().strip() == "back":
                                         Term.set_color("reset")
@@ -681,6 +750,8 @@ def main():
                             # Test background colors
                             Term.clear()
                             while True:
+                                Term.set_color("reset")
+                                Term.clear()
                                 Test.print_banner(typewriter=False)
                                 print(Test.bg_colors_menu)
                                 Term.add_lines(2)
@@ -703,11 +774,11 @@ def main():
                                     case "8":
                                         Term.set_color(bg="gray")
                                     case "0":
-                                        Term.set_color(bg="reset")
+                                        Term.set_color("reset")
                                         Term.clear()
                                         break
                                     case "q":
-                                        Term.set_color(bg="reset")
+                                        Term.set_color("reset")
                                         Test.bye()
                                         return
                                     case _:
@@ -729,16 +800,21 @@ def main():
                         case "3":
                             while True:
                                 try:
+                                    Term.set_color("reset")
                                     Term.clear()
                                     Test.print_banner()
                                     rgb = input("Enter RGB values as 'r g b r g b' (foreground first, then background). Enter 'quit' to quit or 'back' to go back: ")
-                                    if rgb.strip() == "quit":
+                                    if rgb.strip().lower() == "quit":
+                                        Term.set_color("reset")
                                         Test.bye()
                                         return
-                                    elif rgb.strip() == "back":
+                                    elif rgb.strip().lower() == "back":
+                                        Term.set_color("reset")
                                         Term.clear()
                                         break
                                     rgb = tuple(rgb.split())
+                                    if len(rgb) != 6:
+                                        raise ValueError("Exactly six RGB values are required.")
                                     fg_rgb = tuple([int(i) for i in rgb][:3])
                                     bg_rgb = tuple([int(i) for i in rgb][3:])
                                     Term.set_color_rgb(fg_rgb, bg_rgb)
@@ -746,7 +822,7 @@ def main():
                                     getpass("Press enter to continue")
                                     Term.set_color("reset")
                                     Term.clear()
-                                except:
+                                except (TypeError, ValueError):
                                     Test.error("The format must be: r g b r g b")
                                 
 
@@ -815,37 +891,86 @@ def main():
                     class_method_choice = input("Select a class (You must select a class before selecting a method; do not enter values like 3.2.): ").lower().strip()
                     match class_method_choice:
                         case "1":
-                            pass
+                            while True:
+                                Term.clear()
+                                Test.print_banner(typewriter=False)
+                                print(Test.colors_methods_menu)
+                                Term.add_lines(2)
+                                colors_method_choice = input("Select a method: ").lower().strip()
+                                match colors_method_choice:
+                                    case "1":
+                                        if Test.run_method_test(Colors.get_color_rgb, "Colors.get_color_rgb"):
+                                            Test.bye()
+                                            return
+                                    case "0":
+                                        Term.clear()
+                                        break
+                                    case "q":
+                                        Test.bye()
+                                        return
+                                    case _:
+                                        Test.invalid_option()
                         case "2":
-                            pass
+                            while True:
+                                Term.clear()
+                                Test.print_banner(typewriter=False)
+                                print(Test.fonts_methods_menu)
+                                Term.add_lines(2)
+                                fonts_method_choice = input("Select an option: ").lower().strip()
+                                match fonts_method_choice:
+                                    case "0":
+                                        Term.clear()
+                                        break
+                                    case "q":
+                                        Test.bye()
+                                        return
+                                    case _:
+                                        Test.invalid_option()
                         case "3":
                             Term.clear()
                             while True:
+                                Term.clear()
                                 Test.print_banner(typewriter=False)
                                 print(Test.test_term_methods_menu)
                                 Term.add_lines(2)
                                 term_method_choice = input("Select a method: ").lower().strip()
                                 match term_method_choice:
                                     case "1":
-                                        pass
+                                        if Test.run_method_test(Term.set_color, "Term.set_color"):
+                                            Test.bye()
+                                            return
                                     case "2":
-                                        pass
+                                        if Test.run_method_test(Term.set_fg_color, "Term.set_fg_color"):
+                                            Test.bye()
+                                            return
                                     case "3":
-                                        pass
+                                        if Test.run_method_test(Term.set_bg_color, "Term.set_bg_color"):
+                                            Test.bye()
+                                            return
                                     case "4":
-                                        pass
+                                        if Test.run_method_test(Term.set_color_rgb, "Term.set_color_rgb"):
+                                            Test.bye()
+                                            return
                                     case "5":
-                                        pass
+                                        if Test.run_method_test(Term.set_font, "Term.set_font"):
+                                            Test.bye()
+                                            return
                                     case "6":
-                                        pass
+                                        if Test.run_method_test(Term.clear, "Term.clear"):
+                                            Test.bye()
+                                            return
                                     case "7":
-                                        pass
+                                        if Test.run_method_test(Term.clear_line, "Term.clear_line"):
+                                            Test.bye()
+                                            return
                                     case "8":
-                                        pass
+                                        if Test.run_method_test(Term.typewriter, "Term.typewriter"):
+                                            Test.bye()
+                                            return
                                     case "9":
-                                        pass
-                                    case "10":
-                                        pass
+                                        if Test.run_method_test(Term.add_lines, "Term.add_lines"):
+                                            Test.bye()
+                                            return
                                     case "0":
                                         Term.clear()
                                         break
@@ -855,31 +980,49 @@ def main():
                                     case _:
                                         Test.invalid_option()
                         case "4":
-                            Term.clear()
                             while True:
+                                Term.clear()
                                 Test.print_banner(typewriter=False)
                                 print(Test.test_cursor_methods_menu)
                                 Term.add_lines(2)
                                 cursor_method_choice = input("Select a method: ").lower().strip()
                                 match cursor_method_choice:
                                     case "1":
-                                        pass
+                                        if Test.run_method_test(Cursor.up, "Cursor.up"):
+                                            Test.bye()
+                                            return
                                     case "2":
-                                        pass
+                                        if Test.run_method_test(Cursor.down, "Cursor.down"):
+                                            Test.bye()
+                                            return
                                     case "3":
-                                        pass
+                                        if Test.run_method_test(Cursor.right, "Cursor.right"):
+                                            Test.bye()
+                                            return
                                     case "4":
-                                        pass
+                                        if Test.run_method_test(Cursor.left, "Cursor.left"):
+                                            Test.bye()
+                                            return
                                     case "5":
-                                        pass
+                                        if Test.run_method_test(Cursor.to_column, "Cursor.to_column"):
+                                            Test.bye()
+                                            return
                                     case "6":
-                                        pass
+                                        if Test.run_method_test(Cursor.save, "Cursor.save"):
+                                            Test.bye()
+                                            return
                                     case "7":
-                                        pass
+                                        if Test.run_method_test(Cursor.restore, "Cursor.restore"):
+                                            Test.bye()
+                                            return
                                     case "8":
-                                        pass
-                                    case "10":
-                                        pass
+                                        if Test.run_method_test(Cursor.hide, "Cursor.hide"):
+                                            Test.bye()
+                                            return
+                                    case "9":
+                                        if Test.run_method_test(Cursor.show, "Cursor.show"):
+                                            Test.bye()
+                                            return
                                     case "0":
                                         Term.clear()
                                         break
