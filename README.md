@@ -1,5 +1,5 @@
 ## 🇬🇧 English
-![logo](logo.jpg)
+![logo](https://raw.githubusercontent.com/UlasKuzgunDev/pytermkit/HEAD/logo.jpg)
 ### A lightweight terminal toolkit for Python
 
 > [!NOTE]
