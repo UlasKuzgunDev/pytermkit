@@ -1,5 +1,5 @@
 ## 🇬🇧 English
-![logo](https://raw.githubusercontent.com/UlasKuzgunDev/pytermkit/HEAD/logo.jpg)
+![logo](https://raw.githubusercontent.com/UlasKuzgunDev/pytermkit/HEAD/logo.png)
 ### A lightweight terminal toolkit for Python
 
 > [!NOTE]
@@ -172,7 +172,7 @@ Cursor.restore()
 <hr>
 
 ## 🇹🇷 Türkçe
-![logo](logo.jpg)
+![logo](logo.png)
 ### Python için hafif terminal araç kiti
 
 > [!NOTE]
