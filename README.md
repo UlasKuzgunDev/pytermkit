@@ -1,4 +1,5 @@
 ![logo](logo.png)
+![pytermkit demo](demo.gif)
 
 English | [Türkçe](README.tr.md)
 
